@@ -130,7 +130,7 @@ Scan via WhatsApp → status `connected`
 
 ---
 
-## 🐧 Instalasi & Menjalankan di Linux (Ubuntu 20.04)
+## 🐧 Instalasi & Menjalankan di Linux (Server / Production)
 
 ### 1️⃣ Install Dependency
 ```bash
@@ -263,13 +263,3 @@ failed to close WebSocket: EOF
 ## 📌 Disclaimer
 Project ini **tidak berafiliasi dengan WhatsApp / Meta**.
 Gunakan untuk **internal tools, testing, dan automation terbatas**.
-
----
-
-Jika ingin lanjut:
-- systemd service
-- Dockerfile
-- Webhook incoming message
-
-Silakan lanjutkan sesuai kebutuhan 🚀
-
