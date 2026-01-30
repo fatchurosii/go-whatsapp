@@ -1,0 +1,52 @@
+# =====================
+# Environment variables
+# =====================
+.env
+
+# =====================
+# WhatsApp session / data
+# =====================
+session.db
+*.db
+*.db-shm
+*.db-wal
+
+# =====================
+# Build output (binary)
+# =====================
+wa-gateway
+wa-gateway.exe
+*.exe
+*.out
+*.bin
+
+# =====================
+# Go build artifacts
+# =====================
+/bin/
+/dist/
+*.test
+*.prof
+
+# =====================
+# Go workspace cache
+# =====================
+go.work
+go.work.sum
+
+# =====================
+# OS / Editor junk
+# =====================
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# =====================
+# Logs
+# =====================
+*.log
