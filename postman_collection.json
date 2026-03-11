@@ -1,0 +1,563 @@
+{
+  "info": {
+    "_postman_id": "wa-gateway-multi-device",
+    "name": "WhatsApp Gateway - Multi Device",
+    "description": "WhatsApp Gateway API with multiple device support using WhatsMeow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{API_TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "API_TOKEN",
+      "value": "super-secret-token",
+      "type": "string"
+    },
+    {
+      "key": "DEVICE_ID",
+      "value": "device-1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/",
+          "host": ["{{BASE_URL}}"],
+          "path": [""]
+        },
+        "description": "Check if the server is running and get device count"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/",
+              "host": ["{{BASE_URL}}"],
+              "path": [""]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"status\": \"running\",\n    \"device_count\": 2\n}"
+        }
+      ]
+    },
+    {
+      "name": "List All Devices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/devices",
+          "host": ["{{BASE_URL}}"],
+          "path": ["devices"]
+        },
+        "description": "Get list of all connected devices with their status"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/devices",
+              "host": ["{{BASE_URL}}"],
+              "path": ["devices"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"devices\": [\n        {\n            \"device_id\": \"device-1\",\n            \"is_ready\": true,\n            \"has_qr\": false,\n            \"phone_number\": \"628123456789\"\n        },\n        {\n            \"device_id\": \"device-2\",\n            \"is_ready\": false,\n            \"has_qr\": true,\n            \"phone_number\": \"\"\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create Device",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Customer Service Team\",\n    \"phone_number\": \"08123456789\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/device/create",
+          "host": ["{{BASE_URL}}"],
+          "path": ["device", "create"]
+        },
+        "description": "Create a new WhatsApp device with auto-generated ID. Device ID is generated from name with timestamp and random suffix."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Customer Service Team\",\n    \"phone_number\": \"08123456789\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/device/create",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "create"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"device_id\": \"customer-service-team-1734567890-a1b2c3d4\",\n    \"name\": \"Customer Service Team\",\n    \"message\": \"Device created successfully. Please scan QR code to activate.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Connect New Device",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{DEVICE_ID}}\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/device/connect",
+          "host": ["{{BASE_URL}}"],
+          "path": ["device", "connect"]
+        },
+        "description": "Initialize a new WhatsApp device connection with custom device_id. Use unique device_id like: customer-service-1, sales-bot, marketing-team. Alternatively, use /device/create for auto-generated ID."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"device_id\": \"device-1\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/device/connect",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "connect"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"device_id\": \"device-1\",\n    \"message\": \"Device connected. Please scan QR code if needed.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get QR Code",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/device/qr?device_id={{DEVICE_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["device", "qr"],
+          "query": [
+            {
+              "key": "device_id",
+              "value": "{{DEVICE_ID}}",
+              "description": "Device ID to get QR code for"
+            }
+          ]
+        },
+        "description": "Get QR code for device login. Returns HTML page with QR image. Scan using WhatsApp > Linked Devices > Link a Device"
+      },
+      "response": [
+        {
+          "name": "QR Available",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/device/qr?device_id=device-1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "qr"],
+              "query": [
+                {
+                  "key": "device_id",
+                  "value": "device-1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "html",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/html"
+            }
+          ],
+          "cookie": [],
+          "body": "<h2>Scan WhatsApp QR - Device: device-1</h2>\n<img src=\"data:image/png;base64,...\" />"
+        },
+        {
+          "name": "QR Not Available",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/device/qr?device_id=device-1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "qr"],
+              "query": [
+                {
+                  "key": "device_id",
+                  "value": "device-1"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "plain",
+          "header": [],
+          "cookie": [],
+          "body": "QR not available"
+        }
+      ]
+    },
+    {
+      "name": "Get Device Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/device/status?device_id={{DEVICE_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["device", "status"],
+          "query": [
+            {
+              "key": "device_id",
+              "value": "{{DEVICE_ID}}",
+              "description": "Device ID to check status"
+            }
+          ]
+        },
+        "description": "Check status of a specific device - whether it's ready, has QR code, and phone number"
+      },
+      "response": [
+        {
+          "name": "Device Ready",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/device/status?device_id=device-1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "status"],
+              "query": [
+                {
+                  "key": "device_id",
+                  "value": "device-1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"device_id\": \"device-1\",\n    \"name\": \"Customer Service Team\",\n    \"is_ready\": true,\n    \"has_qr\": false,\n    \"phone_number\": \"628123456789\"\n}"
+        },
+        {
+          "name": "Device Not Ready - Need QR",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/device/status?device_id=device-2",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "status"],
+              "query": [
+                {
+                  "key": "device_id",
+                  "value": "device-2"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"device_id\": \"device-2\",\n    \"name\": \"Sales Bot\",\n    \"is_ready\": false,\n    \"has_qr\": true,\n    \"phone_number\": \"\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Send Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{DEVICE_ID}}\",\n    \"number\": \"08123456789\",\n    \"message\": \"Hello from WhatsApp Gateway!\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/device/send-message",
+          "host": ["{{BASE_URL}}"],
+          "path": ["device", "send-message"]
+        },
+        "description": "Send text message from specific device. Device must be ready (is_ready = true). Number format: 08xxx or 628xxx"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"device_id\": \"device-1\",\n    \"number\": \"08123456789\",\n    \"message\": \"Hello from WhatsApp Gateway!\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/device/send-message",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "send-message"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"device_id\": \"device-1\",\n    \"id\": \"3EB0XXXXXXXXXXXXX\"\n}"
+        },
+        {
+          "name": "Device Not Ready",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"device_id\": \"device-2\",\n    \"number\": \"08123456789\",\n    \"message\": \"Test\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/device/send-message",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "send-message"]
+            }
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "plain",
+          "header": [],
+          "cookie": [],
+          "body": "WhatsApp not ready for device device-2"
+        }
+      ]
+    },
+    {
+      "name": "Logout Device",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/device/logout?device_id={{DEVICE_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["device", "logout"],
+          "query": [
+            {
+              "key": "device_id",
+              "value": "{{DEVICE_ID}}",
+              "description": "Device ID to logout"
+            }
+          ]
+        },
+        "description": "Logout device and delete session. Will need to scan QR code again to reconnect"
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{API_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/device/logout?device_id=device-1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["device", "logout"],
+              "query": [
+                {
+                  "key": "device_id",
+                  "value": "device-1"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"success\": true,\n    \"device_id\": \"device-1\"\n}"
+        }
+      ]
+    }
+  ]
+}
