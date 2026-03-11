@@ -150,62 +150,95 @@ func (h *WhatsAppHandler) GetQRCode(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html")
 	html := `
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title>WhatsApp QR Code</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>WhatsApp QR - ` + deviceID + `</title>
 	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
 		body {
-			font-family: Arial, sans-serif;
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: #f5f5f5;
+			min-height: 100vh;
 			display: flex;
-			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			min-height: 100vh;
-			margin: 0;
-			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			padding: 20px;
 		}
+
 		.container {
 			background: white;
 			padding: 2rem;
-			border-radius: 10px;
-			box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+			border-radius: 8px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 			text-align: center;
 		}
-		h2 {
-			color: #333;
-			margin-bottom: 0.5rem;
-		}
+
 		.device-id {
-			color: #667eea;
-			font-weight: bold;
-			font-size: 1.2rem;
-			margin-bottom: 1.5rem;
-		}
-		img {
-			border: 3px solid #667eea;
-			border-radius: 10px;
-			padding: 1rem;
-			background: white;
-		}
-		.instructions {
-			margin-top: 1.5rem;
 			color: #666;
-			font-size: 0.9rem;
-			line-height: 1.6;
+			font-size: 0.875rem;
+			margin-bottom: 1.5rem;
+			font-family: monospace;
+		}
+
+		.qr-wrapper {
+			background: white;
+			padding: 1rem;
+			border-radius: 4px;
+			display: inline-block;
+		}
+
+		.qr-wrapper img {
+			display: block;
+			width: 280px;
+			height: 280px;
+		}
+
+		@media (max-width: 640px) {
+			.container {
+				padding: 1.5rem;
+			}
+
+			.qr-wrapper img {
+				width: 240px;
+				height: 240px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.container {
+				padding: 1rem;
+			}
+
+			.device-id {
+				font-size: 0.75rem;
+			}
+
+			.qr-wrapper img {
+				width: 200px;
+				height: 200px;
+			}
+		}
+
+		@media (max-width: 360px) {
+			.qr-wrapper img {
+				width: 180px;
+				height: 180px;
+			}
 		}
 	</style>
 </head>
 <body>
 	<div class="container">
-		<h2>📱 Scan WhatsApp QR Code</h2>
-		<div class="device-id">Device: ` + deviceID + `</div>
-		<img src="data:image/png;base64,` + base64QR + `" alt="QR Code" />
-		<div class="instructions">
-			<p><strong>How to scan:</strong></p>
-			<p>1. Open WhatsApp on your phone</p>
-			<p>2. Tap Menu (⋮) → Linked Devices</p>
-			<p>3. Tap "Link a Device"</p>
-			<p>4. Scan this QR code</p>
+		<div class="device-id">` + deviceID + `</div>
+		<div class="qr-wrapper">
+			<img src="data:image/png;base64,` + base64QR + `" alt="QR Code" />
 		</div>
 	</div>
 </body>
